@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator">
+        <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <button id="themeButton">🌙 Dark Mode</button>
+    </div>
+        <!-- Brand Header -->
+        <div class="brand-header">
+            <div>
+                <div class="brand">CASIO</div>
+                <div class="model">fx-991ES PLUS</div>
+            </div>
+            <div class="solar-panel"></div>
+        </div>
+
+        <!-- Display -->
+        <div class="display-container">
+            <div class="shift-alpha">
+                <div class="shift-indicator" id="shiftIndicator">SHIFT</div>
+                <div class="alpha-indicator" id="alphaIndicator">ALPHA</div>
+            </div>
+            <div class="display">
+                <div class="second-line" id="secondLine"></div>
+                <div class="main-line" id="mainLine">0</div>
+            </div>
+            <div class="status-indicators">
+                <span id="memoryIndicator"></span>
+                <span id="angleIndicator">DEG</span>
+            </div>
+        </div>
+
+        <!-- Mode Indicators -->
+        <div class="mode-indicators">
+            <div class="mode-indicator" id="compMode">COMP</div>
+            <div class="mode-indicator" id="statMode">STAT</div>
+            <div class="mode-indicator" id="eqnMode">EQN</div>
+        </div>
+
+        <!-- Function Buttons Row 1 -->
+        <div class="button-section">
+            <button class="btn btn-function btn-small-text" onclick="shift()">
+                <span class="main-func">SHIFT</span>
+            </button>
+            <button class="btn btn-function btn-small-text" onclick="alpha()">
+                <span class="main-func">ALPHA</span>
+            </button>
+            <button class="btn btn-function btn-small-text" onclick="replay()">
+                <span class="second-func">CLR</span>
+                <span class="main-func">REPLAY</span>
+            </button>
+            <button class="btn btn-function btn-small-text" onclick="mode()">
+                <span class="second-func">OFF</span>
+                <span class="main-func">MODE</span>
+            </button>
+            <button class="btn btn-clear" onclick="clear()">
+                <span class="main-func">ON</span>
+            </button>
+        </div>
+
+        <!-- Function Buttons Row 2 -->
+        <div class="button-section">
+            <button class="btn btn-function btn-small-text" onclick="performFunction('x⁻¹')">
+                <span class="second-func">x!</span>
+                <span class="main-func">x⁻¹</span>
+            </button>
+            <button class="btn btn-function btn-small-text" onclick="performFunction('nCr')">
+                <span class="second-func">nPr</span>
+                <span class="main-func">nCr</span>
+            </button>
+            <button class="btn btn-function btn-small-text" onclick="performFunction('Pol')">
+                <span class="second-func">Rec</span>
+                <span class="main-func">Pol(</span>
+            </button>
+            <button class="btn btn-function btn-small-text" onclick="performFunction('x²')">
+                <span class="second-func">√</span>
+                <span class="main-func">x²</span>
+            </button>
+            <button class="btn btn-function btn-small-text" onclick="performFunction('^')">
+                <span class="second-func">∛</span>
+                <span class="main-func">^</span>
+            </button>
+        </div>
+
+        <!-- Function Buttons Row 3 -->
+        <div class="button-section">
+            <div class="btn btn-function btn-small-text" onclick="performFunction('ab/c')">
+                <span class="second-func">d/c</span>
+                <span class="main-func">ab/c</span>
+            </div>
+            <div class="btn btn-function btn-small-text" onclick="performFunction('√')">
+                <span class="second-func">x²</span>
+                <span class="main-func">√</span>
+            </div>
+            <div class="btn btn-function btn-small-text" onclick="performFunction('x³')">
+                <span class="second-func">∛</span>
+                <span class="main-func">x³</span>
+            </div>
+            <div class="btn btn-function btn-small-text" onclick="performFunction('log')">
+                <span class="second-func">10ˣ</span>
+                <span class="main-func">log</span>
+            </div>
+            <div class="btn btn-function btn-small-text" onclick="performFunction('ln')">
+                <span class="second-func">eˣ</span>
+                <span class="main-func">ln</span>
+            </div>
+        </div>
+
+        <!-- Function Buttons Row 4 -->
+        <div class="button-section">
+            <button class="btn btn-function btn-small-text" onclick="performFunction('(')">
+                <span class="second-func">%</span>
+                <span class="main-func">(-)</span>
+            </button>
+            <button class="btn btn-function btn-small-text" onclick="performFunction('sin')">
+                <span class="second-func">sin⁻¹</span>
+                <span class="main-func">sin</span>
+            </button>
+            <button class="btn btn-function btn-small-text" onclick="performFunction('cos')">
+                <span class="second-func">cos⁻¹</span>
+                <span class="main-func">cos</span>
+            </button>
+            <button class="btn btn-function btn-small-text" onclick="performFunction('tan')">
+                <span class="second-func">tan⁻¹</span>
+                <span class="main-func">tan</span>
+            </button>
+            <button class="btn btn-function btn-small-text" onclick="performFunction(')')">
+                <span class="second-func">RND</span>
+                <span class="main-func">)</span>
+            </button>
+        </div>
+
+        <!-- Function Buttons Row 5 -->
+        <div class="button-section">
+            <button class="btn btn-function btn-small-text" onclick="performFunction('RCL')">
+                <span class="second-func">STO</span>
+                <span class="main-func">RCL</span>
+            </button>
+            <button class="btn btn-function btn-small-text" onclick="performFunction('ENG')">
+                <span class="second-func">←</span>
+                <span class="main-func">ENG</span>
+            </button>
+            <button class="btn btn-function" onclick="inputNumber('(')">(</button>
+            <button class="btn btn-function" onclick="inputNumber(')')">)</button>
+            <button class="btn btn-function btn-small-text" onclick="performFunction('S⇔D')">
+                <span class="second-func">,</span>
+                <span class="main-func">S⇔D</span>
+            </button>
+        </div>
+
+        <!-- Main Calculator Buttons -->
+        <div class="main-buttons">
+            <!-- Row 1 -->
+            <button class="btn btn-number" onclick="inputNumber('7')">7</button>
+            <button class="btn btn-number" onclick="inputNumber('8')">8</button>
+            <button class="btn btn-number" onclick="inputNumber('9')">9</button>
+            <button class="btn btn-operator" onclick="backspace()">DEL</button>
+            <button class="btn btn-clear" onclick="clearAll()">AC</button>
+
+            <!-- Row 2 -->
+            <button class="btn btn-number" onclick="inputNumber('4')">4</button>
+            <button class="btn btn-number" onclick="inputNumber('5')">5</button>
+            <button class="btn btn-number" onclick="inputNumber('6')">6</button>
+            <button class="btn btn-operator" onclick="performOperation('×')">×</button>
+            <button class="btn btn-operator" onclick="performOperation('÷')">÷</button>
+
+            <!-- Row 3 -->
+            <button class="btn btn-number" onclick="inputNumber('1')">1</button>
+            <button class="btn btn-number" onclick="inputNumber('2')">2</button>
+            <button class="btn btn-number" onclick="inputNumber('3')">3</button>
+            <button class="btn btn-operator" onclick="performOperation('+')">+</button>
+            <button class="btn btn-operator" onclick="performOperation('-')">-</button>
+
+            <!-- Row 4 -->
+            <button class="btn btn-number" onclick="inputNumber('0')">0</button>
+            <button class="btn btn-number" onclick="inputDecimal()">.</button>
+            <button class="btn btn-operator" onclick="performOperation('×10^')">×10ˣ</button>
+            <button class="btn btn-operator" onclick="toggleSign()">Ans</button>
+            <button class="btn btn-equals" onclick="performEquals()">=</button>
+        </div>
+    </div>
+
+    <script src="text.js"></script>
+</body>
+</html>

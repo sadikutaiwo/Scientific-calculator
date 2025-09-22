@@ -1,0 +1,477 @@
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    padding: 5px;
+    overflow: hidden;
+    transition: background 0.6s ease, color 0.6s ease;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.calculator {
+    background: linear-gradient(145deg, #2c2c2c, #1a1a1a);
+    border: 2px solid #333;
+    border-radius: 15px;
+    padding: 2vw;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: min(400px, 95vw);
+    height: 95vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    transition: background 0.6s ease, border 0.6s ease, box-shadow 0.6s ease;
+    animation: slideUp 0.7s ease-out;
+}
+
+.brand-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1vh;
+    padding: 0.5vh 1vw;
+    flex-shrink: 0;
+}
+
+.brand {
+    color: #fff;
+    font-weight: bold;
+    font-size: min(14px, 3.5vw);
+    letter-spacing: 1px;
+    transition: color 0.6s ease;
+}
+
+.model {
+    color: #ccc;
+    font-size: min(12px, 3vw);
+    transition: color 0.6s ease;
+}
+
+.solar-panel {
+    background: linear-gradient(45deg, #1a1a2e, #16213e);
+    height: min(15px, 4vw);
+    width: min(60px, 15vw);
+    border-radius: 3px;
+    border: 1px solid #444;
+    transition: background 0.6s ease;
+}
+
+.display-container {
+    background: #2a4a2a;
+    border: 2px inset #444;
+    border-radius: 8px;
+    padding: 1.5vh 1vw;
+    margin-bottom: 1vh;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+    flex-shrink: 0;
+    transition: background 0.6s ease;
+}
+
+.display {
+    background: #1a3a1a;
+    color: #00ff00;
+    font-family: 'Courier New', monospace;
+    font-size: min(18px, 4.5vw);
+    padding: 1vh 1vw;
+    border-radius: 5px;
+    text-align: right;
+    min-height: 8vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7);
+    transition: background 0.6s ease, color 0.6s ease;
+}
+
+.second-line {
+    font-size: min(12px, 3vw);
+    color: #00cc00;
+    height: 2vh;
+    transition: color 0.6s ease;
+}
+
+.main-line {
+    font-size: min(20px, 5vw);
+    font-weight: bold;
+    color: #00ff00;
+    transition: color 0.6s ease;
+}
+
+.status-indicators {
+    display: flex;
+    justify-content: space-between;
+    color: #888;
+    font-size: min(10px, 2.5vw);
+    margin-top: 0.5vh;
+    transition: color 0.6s ease;
+}
+
+.button-section {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: min(3px, 0.5vw);
+    margin-bottom: 0.5vh;
+    flex-shrink: 0;
+}
+
+.main-buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: min(3px, 0.5vw);
+    flex-shrink: 0;
+}
+
+.btn {
+    height: min(35px, 6vh);
+    border: 1px solid #555;
+    border-radius: 4px;
+    font-size: min(11px, 2.8vw);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    text-align: center;
+    line-height: 1.1;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+.btn:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Function buttons (top rows) - Gray */
+.btn-function {
+    background: linear-gradient(145deg, #4a4a4a, #3a3a3a);
+    color: #fff;
+    border-color: #555;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+.btn-function:hover {
+    background: linear-gradient(145deg, #5a5a5a, #4a4a4a);
+}
+
+/* Number buttons - Dark gray */
+.btn-number {
+    background: linear-gradient(145deg, #3a3a3a, #2a2a2a);
+    color: #fff;
+    border-color: #444;
+    font-size: min(14px, 3.5vw);
+    font-weight: bold;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+.btn-number:hover {
+    background: linear-gradient(145deg, #4a4a4a, #3a3a3a);
+}
+
+/* Operator buttons - Darker */
+.btn-operator {
+    background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+    color: #fff;
+    border-color: #333;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+.btn-operator:hover {
+    background: linear-gradient(145deg, #3a3a3a, #2a2a2a);
+}
+
+/* Special buttons */
+.btn-clear {
+    background: linear-gradient(145deg, #6a4a4a, #5a3a3a);
+    color: #fff;
+    transition: background 0.4s ease;
+}
+
+.btn-equals {
+    background: linear-gradient(145deg, #4a6a4a, #3a5a3a);
+    color: #fff;
+    font-size: min(16px, 4vw);
+    transition: background 0.4s ease;
+}
+
+/* Second function text */
+.second-func {
+    position: absolute;
+    top: 1px;
+    left: 2px;
+    font-size: min(8px, 2vw);
+    color: #ff6600;
+    font-weight: normal;
+    transition: color 0.4s ease;
+}
+
+/* Main function text */
+.main-func {
+    color: #fff;
+    font-size: min(10px, 2.5vw);
+    transition: color 0.4s ease;
+}
+
+/* Bottom function text */
+.bottom-func {
+    position: absolute;
+    bottom: 1px;
+    right: 2px;
+    font-size: min(8px, 2vw);
+    color: #ffff00;
+    font-weight: normal;
+    transition: color 0.4s ease;
+}
+
+/* Mode indicators */
+.mode-indicators {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1vh;
+    padding: 0 0.5vw;
+    flex-shrink: 0;
+}
+
+.mode-indicator {
+    background: #1a1a1a;
+    color: #00ff00;
+    padding: 0.5vh 1vw;
+    border-radius: 3px;
+    font-size: min(10px, 2.5vw);
+    border: 1px solid #333;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+.mode-indicator.active {
+    background: #00ff00;
+    color: #000;
+}
+
+/* Wide buttons */
+.btn-wide {
+    grid-column: span 2;
+}
+
+/* Fraction display styling */
+.fraction {
+    font-size: 14px;
+    display: inline-block;
+    text-align: center;
+}
+
+.numerator {
+    display: block;
+    border-bottom: 1px solid #00ff00;
+    font-size: 12px;
+}
+
+.denominator {
+    display: block;
+    font-size: 12px;
+}
+
+/* SHIFT and ALPHA indicators */
+.shift-alpha {
+    display: flex;
+    gap: 1vw;
+    margin-bottom: 0.5vh;
+    flex-shrink: 0;
+}
+
+.shift-indicator, .alpha-indicator {
+    background: #1a1a1a;
+    color: #888;
+    padding: 0.2vh 0.8vw;
+    border-radius: 2px;
+    font-size: min(9px, 2.2vw);
+    border: 1px solid #333;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+.shift-indicator.active {
+    background: #ff6600;
+    color: #fff;
+}
+
+.alpha-indicator.active {
+    background: #ff0000;
+    color: #fff;
+}
+
+/* Responsive font sizes for smaller buttons */
+.btn-small-text .main-func {
+    font-size: min(8px, 2vw);
+}
+
+.btn-small-text .second-func {
+    font-size: min(7px, 1.8vw);
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 5px;
+}
+.theme-toggle button {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    background: #444;
+    color: #fff;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+.theme-toggle button:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+}
+
+/* Light Mode Styles */
+body.light-mode {
+    background: #ffffff;
+}
+body.light-mode .calculator {
+    background: linear-gradient(145deg, #f9f9f9, #e6e6e6);
+    border: 2px solid #ccc;
+}
+body.light-mode .display-container {
+    background: #dfeee0;
+}
+body.light-mode .display {
+    background: #f5fff5;
+    color: #000;
+}
+body.light-mode .main-line {
+    color: #222;
+}
+body.light-mode .btn-function {
+    background: linear-gradient(145deg, #e0e0e0, #d0d0d0);
+    color: #000;
+}
+body.light-mode .btn-number {
+    background: linear-gradient(145deg, #f0f0f0, #e0e0e0);
+    color: #000;
+}
+body.light-mode .btn-operator {
+    background: linear-gradient(145deg, #d9d9d9, #c9c9c9);
+    color: #000;
+}
+body.light-mode .btn-clear {
+    background: linear-gradient(145deg, #e8c0c0, #d0a0a0);
+    color: #000;
+}
+body.light-mode .btn-equals {
+    background: linear-gradient(145deg, #b0d8b0, #90c090);
+    color: #000;
+}
+body.light-mode .mode-indicator {
+    background: #f0f0f0;
+    color: #006600;
+}
+body.light-mode .shift-indicator,
+body.light-mode .alpha-indicator {
+    background: #eee;
+    color: #333;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+        /* Media queries for fine-tuning */
+        @media (max-width: 480px) {
+            .calculator {
+                padding: 1vw;
+                height: 98vh;
+            }
+            
+            .btn {
+                height: 7vh;
+                font-size: 3vw;
+            }
+            
+            .btn-number {
+                font-size: 4vw;
+            }
+            
+            .btn-equals {
+                font-size: 4.5vw;
+            }
+            
+            .main-func {
+                font-size: 2.8vw;
+            }
+            
+            .second-func {
+                font-size: 2.2vw;
+            }
+        }
+
+        @media (max-height: 600px) {
+            .calculator {
+                height: 98vh;
+            }
+            
+            .btn {
+                height: 5.5vh;
+            }
+            
+            .display {
+                min-height: 6vh;
+            }
+            
+            .second-line {
+                height: 1.5vh;
+            }
+        }
+
+        @media (min-width: 768px) and (min-height: 800px) {
+            .calculator {
+                max-width: 400px;
+                height: 80vh;
+            }
+            
+            .btn {
+                height: 40px;
+                font-size: 11px;
+            }
+            
+            .btn-number {
+                font-size: 14px;
+            }
+            
+            .btn-equals {
+                font-size: 16px;
+            }
+            
+            .main-func {
+                font-size: 10px;
+            }
+            
+            .second-func {
+                font-size: 8px;
+            }
+        }
