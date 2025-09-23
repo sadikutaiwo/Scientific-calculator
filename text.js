@@ -136,18 +136,6 @@ let display = '0';
             }
         }
 
-        // Theme toggle
-        const themeButton = document.getElementById("themeButton");
-        let darkMode = true;
-
-        themeButton.addEventListener("click", () => {
-            document.body.classList.toggle("light-mode");
-            darkMode = !darkMode;
-            themeButton.textContent = darkMode ? "🌙 Dark Mode" : "☀️ Light Mode";
-        });
-
-        updateDisplay();
-        
         function performFunction(func) {
             const value = parseFloat(display);
             let result;
